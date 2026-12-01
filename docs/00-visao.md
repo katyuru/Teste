@@ -16,8 +16,8 @@ Ser pequeno, rápido e corajoso diante de algo gigantesco. O jogador deve sentir
 
 ## Para quem
 - Jogadores de PC que gostam de anime de ação e de jogos de movimento com habilidade.
-- Primeiro o Brasil (português), depois o mundo (inglês).
-- Faixa etária: depende do nível de violência (pergunta P09).
+- Brasil e mundo ao mesmo tempo: português e inglês desde o início (decisão 0007).
+- Faixa etária: 12 a 14 anos, com violência estilizada (P09).
 
 ## Plataforma
 **Navegador no PC (teclado e mouse) primeiro.** Steam é uma opção futura, a decidir depois do MVP online (ver decisão 0003).

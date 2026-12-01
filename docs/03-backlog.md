@@ -13,21 +13,27 @@
 | S0-3 | Validação e publicação automáticas da versão web (GitHub Actions + Pages) | Claude | ✅ |
 | S0-4 | Painel interativo do projeto: fases, tarefas, perguntas e feedback | Claude | ✅ |
 | S0-5 | Ativar o GitHub Pages | Dono | ✅ |
-| S0-6 | Abrir o link no seu PC e contar como foi (aba Feedback de teste do painel) | Dono | ⬜ |
-| S0-7 | Responder a Rodada 1 de perguntas (aba Perguntas do painel) | Dono | ⬜ |
-| S0-8 | Juntar 5–10 referências visuais (P14) | Dono | ⬜ |
-| S0-9 | Listar 5–10 pessoas para testar o jogo | Dono | ⬜ |
+| S0-6 | Abrir o link no seu PC e contar como foi (resultado: 22 FPS) | Dono | ✅ |
+| S0-7 | Responder a Rodada 1 de perguntas (aba Perguntas do painel) | Dono | ✅ |
+| S0-8 | Juntar 5–10 referências visuais (P14) | Dono | ✅ |
+| S0-9 | Listar 5–10 pessoas para testar o jogo | Dono | ✅ |
+| S0-10 | Otimizar o desempenho: qualidade automática, sombras e diagnóstico (v0.0.2) | Claude | ✅ |
+| S0-11 | Abrir a v0.0.2 e dizer o FPS e a placa de vídeo da tela de pausa | Dono | ⬜ |
+| S0-12 | Ideias e otimizações por fase no painel | Claude | ✅ |
+| S0-13 | Decidir as ideias da Fase 0 e responder a Rodada 3 (P19–P21) | Dono | ⬜ |
 
 ## Sprint 1 — "Primeiro voo" (07–13/dez) · Fase 1
 | # | Item | Prioridade |
 |---|---|---|
-| S1-1 | Como jogador, quero **disparar um gancho** e vê-lo prender numa árvore, para me pendurar | P0 |
+| S1-1 | Como jogador, quero **disparar um gancho** (tecla Q ou E) e vê-lo prender numa árvore, para me pendurar | P0 |
 | S1-2 | Como jogador, quero **balançar como um pêndulo** preso ao cabo e soltar no momento certo | P0 |
 | S1-3 | Como jogador, quero **recolher o cabo** para acelerar em direção ao ponto | P0 |
 | S1-4 | Como jogador, quero um **impulso de gás** limitado, com medidor na tela | P0 |
 | S1-5 | Como dono, quero um **painel de ajustes** dentro do jogo (alcance, forças, gravidade...) para calibrar a sensação sem programar | P0 |
 | S1-6 | Mira que mostra se o gancho vai prender, e onde | P1 |
 | S1-7 | Rastro de velocidade ou efeito de vento para sentir o embalo | P2 |
+| S1-8 | Base de traduções PT/EN: todo texto num arquivo de tradução, com seletor de idioma (decisão 0007) | P0 |
+| S1-9 | Menu de opções: qualidade gráfica, idioma e sensibilidade do mouse | P1 |
 
 ## Épicos (visão geral)
 | Épico | Descrição | Fase |

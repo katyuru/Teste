@@ -97,7 +97,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .chip[data-state="now"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 
 /* ---------- resumo ---------- */
-.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .summary .card { display: grid; gap: 6px; align-content: start; }
 .summary .msg { grid-column: 1 / -1; }
 .now-phase { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.1; }
@@ -149,6 +149,17 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .who[data-owner="dono"] { background: var(--gate-soft); color: var(--gate); }
 .who[data-owner="claude"] { background: var(--accent-soft); color: var(--accent); }
 .when { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: right; }
+
+/* ---------- ideias ---------- */
+.ideas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.idea { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.idea[data-decision="sim"] { border-color: var(--ok); }
+.idea[data-decision="nao"] { background: var(--surface-2); }
+.idea[data-decision="nao"] .idea-title { color: var(--muted); }
+.idea-title { display: block; font-weight: 600; }
+.idea-detail { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); max-width: 70ch; }
+.idea-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
 /* ---------- sprint ---------- */
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
@@ -229,6 +240,8 @@ table.risks { width: 100%; min-width: 680px; border-collapse: collapse; font-siz
   .card { padding: 14px; }
   .check { grid-template-columns: 18px minmax(0, 1fr); }
   .check-meta { grid-column: 2; }
+  .idea { grid-template-columns: minmax(0, 1fr); }
+  .idea-actions { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .cable > span { transition: none; } }
 </style>
@@ -397,9 +410,9 @@ table.risks { width: 100%; min-width: 680px; border-collapse: collapse; font-siz
   const OWNER = { dono: "Você", claude: "Claude", ambos: "Ambos" };
   const PHASE_STATUS = { atual: ["Em andamento", "now"], proxima: ["Próxima", ""], futura: ["Futura", ""], concluida: ["Concluída", "ok"] };
   const LEVEL = { alto: "Alto", medio: "Médio", baixo: "Baixo" };
-  const ROUND_TITLES = { 1: "Rodada 1 · para agora", 2: "Rodada 2 · para a próxima semana" };
+  const ROUND_TITLES = { 1: "Rodada 1 · para agora", 2: "Rodada 2 · para a próxima semana", 3: "Rodada 3 · decisões de design" };
   const TABS = ["fases", "sprint", "perguntas", "feedback", "referencia"];
-  const BLOCKS = [["entrega", "Entregas"], ["criterio", "Critérios do portão"], ["pratica", "Boas práticas"]];
+  const BLOCKS = [["ideia", "Ideias para você decidir"], ["entrega", "Entregas"], ["criterio", "Critérios do portão"], ["pratica", "Boas práticas"]];
 
   const state = {
     db: null, readOnly: false,
@@ -517,12 +530,14 @@ table.risks { width: 100%; min-width: 680px; border-collapse: collapse; font-siz
     const open = state.questions.filter((q) => q.status !== "respondida");
     const openR1 = open.filter((q) => Number(q.round) === 1).length;
     const mine = state.items.filter((i) => i.kind === "tarefa" && i.sprint === meta.sprint && !i.done && (i.owner === "dono" || i.owner === "ambos")).length;
+    const ideas = state.items.filter((i) => i.kind === "ideia" && !i.decision).length;
     const waiting = $("#waiting");
     waiting.replaceChildren();
     if (state.confirmed.has("questions") || state.confirmed.has("items")) {
       const qText = open.length === 0 ? "Nenhuma pergunta aberta" : `${open.length} ${open.length === 1 ? "pergunta aberta" : "perguntas abertas"}${openR1 ? ` (${openR1} da Rodada 1)` : ""}`;
       waiting.append(
         h("li", null, h("a", { href: "#perguntas", text: qText })),
+        h("li", null, h("a", { href: "#fases", text: ideas === 0 ? "Nenhuma ideia esperando decisão" : `${ideas} ${ideas === 1 ? "ideia" : "ideias"} para decidir nas fases` })),
         h("li", null, h("a", { href: "#sprint", text: mine === 0 ? "Nenhuma tarefa sua pendente" : `${mine} ${mine === 1 ? "tarefa sua" : "tarefas suas"} nesta sprint` })),
         h("li", null, h("a", { href: "#feedback", text: "Contar como foi o último teste" })),
       );
@@ -567,15 +582,16 @@ table.risks { width: 100%; min-width: 680px; border-collapse: collapse; font-siz
       toggle: h("button", { class: "linkish", type: "button" }),
       body: h("div", { class: "phase-body" }),
       gateQ: h("p", { class: "gate-q" }),
-      lists: {}, tallies: {},
+      lists: {}, tallies: {}, blocks: {},
     };
     for (const [kind, label] of BLOCKS) {
-      refs.lists[kind] = h("ul", { class: "checks" });
+      refs.lists[kind] = h("ul", { class: kind === "ideia" ? "ideas" : "checks" });
       refs.tallies[kind] = h("span", { class: "tally" });
       const head = h("div", { class: "block-head" }, h("h3", { class: "block-title", text: label }), refs.tallies[kind]);
       const block = kind === "criterio"
         ? h("div", { class: "gate" }, h("div", { class: "block-head" }, h("h3", { class: "block-title", text: "Portão de decisão" }), refs.tallies[kind]), refs.gateQ, refs.lists[kind])
         : h("div", null, head, refs.lists[kind]);
+      refs.blocks[kind] = block;
       refs.body.append(block);
     }
     const card = h("article", { class: "card phase-card" },
@@ -609,20 +625,29 @@ table.risks { width: 100%; min-width: 680px; border-collapse: collapse; font-siz
     r.gateQ.textContent = str(p.gate);
 
     const items = state.items.filter((i) => i.phase === p.id).sort(byOrder);
+    let pendingIdeas = 0;
     for (const [kind] of BLOCKS) {
       const list = items.filter((i) => i.kind === kind);
-      syncList(r.lists[kind], list.map((i) => ({ key: i.id, i })), createCheck, updateCheck);
-      const done = list.filter((i) => i.done).length;
-      r.tallies[kind].textContent = list.length ? `${done}/${list.length}` : "";
+      if (kind === "ideia") {
+        syncList(r.lists[kind], list.map((i) => ({ key: i.id, i })), createIdea, updateIdea);
+        pendingIdeas = list.filter((i) => !i.decision).length;
+        r.tallies[kind].textContent = pendingIdeas ? `${pendingIdeas} esperando você` : "todas decididas";
+      } else {
+        syncList(r.lists[kind], list.map((i) => ({ key: i.id, i })), createCheck, updateCheck);
+        const done = list.filter((i) => i.done).length;
+        r.tallies[kind].textContent = list.length ? `${done}/${list.length}` : "";
+      }
+      r.blocks[kind].hidden = list.length === 0;
     }
     const deliverables = items.filter((i) => i.kind === "entrega");
     const done = deliverables.filter((i) => i.done).length;
     r.meterBar.style.width = deliverables.length ? `${Math.round((done / deliverables.length) * 100)}%` : "0%";
-    r.meterText.textContent = deliverables.length ? `${done} de ${deliverables.length} entregas` : "Sem entregas definidas";
+    const ideasNote = pendingIdeas ? ` · ${pendingIdeas} ${pendingIdeas === 1 ? "ideia" : "ideias"} para decidir` : "";
+    r.meterText.textContent = (deliverables.length ? `${done} de ${deliverables.length} entregas` : "Sem entregas definidas") + ideasNote;
 
     const open = openPhases.has(p.id);
     r.body.hidden = !open;
-    r.toggle.textContent = open ? "Recolher" : "Ver entregas, portão e boas práticas";
+    r.toggle.textContent = open ? "Recolher" : "Ver ideias, entregas, portão e boas práticas";
     r.toggle.setAttribute("aria-expanded", open ? "true" : "false");
   }
   function createCheck({ i }) {
@@ -649,6 +674,56 @@ table.risks { width: 100%; min-width: 680px; border-collapse: collapse; font-siz
     r.who.dataset.owner = str(i.owner);
     r.when.textContent = i.done && i.done_at ? shortDate(i.done_at) : "";
     r.when.title = i.done && i.done_at ? `Feito em ${fmtDate(i.done_at, true)}` : "";
+  }
+
+  // ----- ideias -----
+  function createIdea() {
+    const refs = {
+      title: h("span", { class: "idea-title" }),
+      detail: h("span", { class: "idea-detail" }),
+      state: h("span", { class: "chip" }),
+      yes: h("button", { class: "btn small", type: "button", text: "Quero" }),
+      no: h("button", { class: "btn small", type: "button", text: "Agora não" }),
+    };
+    const li = h("li", { class: "idea" },
+      h("div", null, refs.title, refs.detail),
+      h("div", { class: "idea-actions" }, refs.state, refs.yes, refs.no));
+    li._refs = refs;
+    refs.yes.addEventListener("click", () => decideIdea(li.dataset.key, "sim"));
+    refs.no.addEventListener("click", () => decideIdea(li.dataset.key, "nao"));
+    return li;
+  }
+  function updateIdea(li, { i }) {
+    const r = li._refs;
+    const pending = busy.has("idea:" + i.id);
+    const decision = i.decision === "sim" || i.decision === "nao" ? i.decision : "";
+    li.dataset.decision = decision;
+    r.title.textContent = str(i.text);
+    r.detail.textContent = str(i.detail);
+    r.detail.hidden = !i.detail;
+    r.state.textContent = decision === "sim" ? "Aprovada" : decision === "nao" ? "Fica para depois" : "Esperando você";
+    r.state.dataset.state = decision === "sim" ? "ok" : decision === "nao" ? "" : "open";
+    r.yes.setAttribute("aria-pressed", decision === "sim" ? "true" : "false");
+    r.no.setAttribute("aria-pressed", decision === "nao" ? "true" : "false");
+    r.yes.disabled = state.readOnly || pending;
+    r.no.disabled = state.readOnly || pending;
+  }
+  async function decideIdea(id, decision) {
+    if (!state.db || state.readOnly || busy.has("idea:" + id)) return;
+    const current = state.items.find((x) => x.id === id);
+    // Clicar de novo no mesmo botão desfaz a decisão.
+    const next = current && current.decision === decision ? null : decision;
+    busy.add("idea:" + id);
+    scheduleRender();
+    try {
+      await writeWithRetry(() => state.db.doc("items/" + id).update({ decision: next, decided_at: next ? new Date().toISOString() : null }));
+      toast(next === "sim" ? "Ideia aprovada." : next === "nao" ? "Ideia guardada para depois." : "Decisão desfeita.");
+    } catch (err) {
+      writeFailed(err);
+    } finally {
+      busy.delete("idea:" + id);
+      scheduleRender();
+    }
   }
 
   // ----- sprint -----

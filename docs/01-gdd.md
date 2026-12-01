@@ -7,6 +7,8 @@ Ação em 3ª pessoa. O jogador usa um **arnês de ganchos** *(provisório)*: do
 
 O mundo se divide entre a **Ilha murada**, onde a humanidade se protege, e as **Terras Exteriores**, onde os gigantes dominam. Todo mês, os jogadores que mais se destacam concorrem a herdar o poder de um **Colosso** *(provisório)*: um gigante jogável e único no servidor.
 
+O jogo sai em **português e inglês** desde o início (decisão 0007).
+
 ## 2. Os ciclos do jogo
 | Escala | O que o jogador faz |
 |---|---|
@@ -24,13 +26,11 @@ O mundo se divide entre a **Ilha murada**, onde a humanidade se protege, e as **
 - **Embalo:** a velocidade se conserva. O bom jogador quase não toca o chão.
 - **Câmera:** 3ª pessoa, com mira que mostra onde cada gancho vai prender.
 - **Parâmetros a calibrar no protótipo** (o dono ajusta num painel dentro do jogo): alcance do gancho, força do cabo, velocidade máxima, consumo e força do gás, gravidade, controle no ar.
-- **Controles iniciais, para testar** [ABERTO — decidir no playtest]:
-  - Mouse: olhar e mirar · botão esquerdo/direito: gancho esquerdo/direito (segurar = preso)
-  - Espaço: gás · Shift: recolher cabos · F: corte · WASD: direção no chão e no ar
+- **Controles (decisão 0008):** Q e E disparam os ganchos esquerdo e direito (segurar = preso) · mouse mira · botão esquerdo corta · Espaço: gás · Shift: recolher cabos · WASD: direção no chão e no ar.
 
 ### 3.2 Combate
 - **Lâminas:** o corte só mata no **ponto fraco**. O dano depende da **velocidade** no momento do golpe: é o movimento que mata.
-- **Ponto fraco** [ABERTO — P13]: sugestão — **muda de lugar conforme o tipo de gigante** (nuca, costas, peito, um olho brilhante...). Dá variedade e nos afasta da obra original.
+- **Ponto fraco fixo** (P13): sempre no mesmo lugar, em todos os gigantes. O local é decidido na P19; a recomendação é um núcleo brilhante nas costas, entre os ombros, e não a nuca (decisão 0006).
 - **Mutilar para controlar:** cortar tornozelos derruba; cortar braços impede agarrões. É a base do jogo em equipe.
 - **Desgaste:** as lâminas quebram depois de alguns cortes, e repor faz parte da gestão.
 - **Perigo:** ser agarrado é morte quase certa, a menos que um aliado corte a mão a tempo.
@@ -45,10 +45,10 @@ O mundo se divide entre a **Ilha murada**, onde a humanidade se protege, e as **
 
 - IA em estados: vagar → perceber → perseguir → atacar/agarrar → atordoado (se mutilado).
 - **Arte barata e variada:** todos usam o **mesmo esqueleto humano** com proporções distorcidas (cabeça, braços, barriga), além de variações de cor e textura.
-- Aparência, origem e motivação dos gigantes [ABERTO — depende da lore, P08].
+- Lore de fantasia sombria (decisão 0006). Aparência [ABERTO — P20]. Origem e motivação ficam na página de lore escrita pelo dono.
 
 ### 3.4 Colossos *(provisório)* — os gigantes herdáveis
-- **Quantidade** [ABERTO — P12]: sugestão de **7**, lançados **um por temporada** depois do Early Access.
+- **Quantidade: 5** (P12). Um entra no Alpha e os outros 4 chegam um por temporada.
 - Cada Colosso tem **um poder único** (a inventar) e é jogado como um **chefe jogável**: forte, mas caçável.
 - **Transformação** com duração e tempo de recarga. Fora dela, o portador luta como humano.
 - **Só existe um de cada por servidor.**
@@ -94,7 +94,8 @@ Tamanho inicial: **1 distrito da cidade + 1 floresta + 1 planície**. O mapa cre
 
 ## 8. Direção de arte
 - 3D estilizado *low poly*, com sombreamento de desenho (*toon*) e contorno. Combina com o navegador e com o criador de personagem.
-- Referências [ABERTO — P14]: o dono escolhe de 5 a 10 imagens ou jogos.
+- **Violência estilizada** (P09): sem sangue; o gigante derrotado se desfaz em vapor ou cinza.
+- Referências: Just Volleyball para os personagens (P14). Cenário, gigantes e clima: P21.
 - Meta de desempenho: **60 fps no PC do dono**, pelo navegador (ver P03).
 
 ## 9. Áudio

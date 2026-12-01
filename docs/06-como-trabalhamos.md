@@ -42,7 +42,7 @@ Uma tarefa só está pronta quando:
 ## Git
 - Cada versão publicada fica no histórico. Se algo quebrar, voltamos para a anterior.
 - Se a validação automática falhar, nada é publicado: o link continua com a última versão boa.
-- Fluxo de aprovação: **depende da P07**. Até você responder, eu aviso antes de publicar.
+- Fluxo (resposta da P07): eu publico direto na `main` depois que a validação automática passa. Você só joga o link.
 - Ao fim de cada fase, marcamos uma versão (tag), por exemplo `fase-1`.
 
 ## Uso do plano do Claude

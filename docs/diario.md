@@ -2,6 +2,20 @@
 
 > A entrada mais recente fica no topo.
 
+## 01/12/2026 — Sprint 0, dia 1 (noite)
+
+**Feito**
+- Respostas das Rodadas 1 e 2 registradas: decisões novas de lore (0006), idiomas (0007) e controles (0008), e roadmap recalibrado com datas para o plano Max e para o Pro.
+- **v0.0.2 (desempenho):** o jogo rodou a 22 FPS no seu PC. Agora tem qualidade gráfica automática (Baixa, Média e Alta), sombra numa passada só, árvores desenhadas de uma vez e, na tela de pausa, a placa de vídeo que o navegador está usando, com um aviso se ele estiver desenhando sem ela.
+- Painel: 17 ideias para você decidir (botões Quero e Agora não, em cada fase) e a Rodada 3 de perguntas (ponto fraco, visual dos gigantes e referências).
+
+**Para você testar**
+- Abra o jogo, aperte Esc se precisar, e veja na tela de pausa: o FPS (canto de cima), a qualidade escolhida e a placa de vídeo. Conte na aba Feedback de teste.
+- Se aparecer o aviso amarelo, a aceleração de hardware do navegador está desligada: ligue nas configurações do navegador e abra o jogo de novo.
+
+**Próximo passo**
+- Suas decisões nas ideias da Fase 0 (principalmente o upgrade para o Max e começar a Sprint 1 já) e a Rodada 3.
+
 ## 01/12/2026 — Sprint 0, dia 1 (tarde)
 
 **Feito**

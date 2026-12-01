@@ -1,7 +1,7 @@
 # 0001 · Engine: Godot 4
 
 - **Data:** 01/12/2026
-- **Status:** proposta, aguardando o ok do dono
+- **Status:** aceita (o dono seguiu com o navegador como plataforma, P10)
 
 ## Contexto
 O jogo precisa rodar no navegador primeiro e talvez na Steam depois. O dono não programa: quase todo o código será escrito pelo Claude, que trabalha melhor quando o projeto é texto (código e cenas legíveis).

@@ -38,6 +38,9 @@ Você é o **programador e o gerente de projeto** deste jogo. O dono do projeto 
 - Controles registrados em código no autoload `Controls` (`game/scripts/controls.gd`), com teclas físicas (funciona em ABNT2 e US).
 - Versão exibida no jogo: `game/scripts/build_info.gd`. O CI preenche o commit e a data.
 - Exportação Web **sem threads** (`variant/thread_support=false`), para rodar no GitHub Pages sem cabeçalhos especiais.
+- Qualidade gráfica no autoload `Graphics` (`game/scripts/graphics.gd`): níveis Baixa, Média e Alta, modo automático e diagnóstico da placa de vídeo. Todo efeito visual novo precisa respeitar os níveis.
+- **Idiomas:** português e inglês (decisão 0007). A partir da Sprint 1, todo texto visível sai do arquivo de tradução; não escreva texto de interface direto no código.
+- **Controles:** decisão 0008 (ganchos no Q e no E).
 
 ## Convenções de código
 - Identificadores em inglês (`snake_case` para funções e variáveis, `PascalCase` para classes). Comentários e textos de interface em português.
@@ -57,5 +60,5 @@ Rodar a Godot dentro da sessão na nuvem pode ser bloqueado pelo filtro de permi
 
 ## Fluxo de trabalho
 - Sprints de 1 semana (segunda a domingo). Detalhes em `docs/06-como-trabalhamos.md`.
-- Git: siga a seção "Git" de `docs/06-como-trabalhamos.md`, que depende da resposta à pergunta P07.
+- Git: publique direto na `main` depois que o CI passar (resposta do dono na P07). Commits pequenos, em português.
 - Ao terminar uma sessão, ou se o limite de uso estiver acabando, pare num ponto estável, faça commit e registre no diário onde parou e qual é o próximo passo.
