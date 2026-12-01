@@ -1,0 +1,14 @@
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+
+# Saída da exportação
+build/
+
+# Prints e arquivos temporários de testes
+tools/out/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

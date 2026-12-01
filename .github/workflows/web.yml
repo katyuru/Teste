@@ -1,0 +1,72 @@
+# Valida o projeto, gera a versão web e (na main) publica no GitHub Pages.
+name: Versão web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: versao-web-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  build:
+    name: Validar e exportar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      - name: Reaproveitar a Godot já baixada (cache)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-web-v1
+
+      - name: Instalar a Godot
+        run: bash tools/install_godot.sh
+
+      - name: Gravar a versão no jogo
+        run: |
+          short_sha="${GITHUB_SHA::7}"
+          today="$(date -u +%Y-%m-%d)"
+          sed -i "s/const COMMIT := \"dev\"/const COMMIT := \"${short_sha}\"/" game/scripts/build_info.gd
+          sed -i "s/const DATE := \"local\"/const DATE := \"${today}\"/" game/scripts/build_info.gd
+          cat game/scripts/build_info.gd
+
+      - name: Validar o projeto
+        run: bash tools/check.sh
+
+      - name: Exportar para Web
+        run: bash tools/export_web.sh
+
+      - name: Preparar o site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/web
+
+  deploy:
+    name: Publicar no GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

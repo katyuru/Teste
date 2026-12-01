@@ -1,0 +1,16 @@
+# Texto com quebra de linha Unix em todos os sistemas
+* text=auto eol=lf
+
+# Binários (quando chegarem assets, avaliamos Git LFS)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.glb binary
+*.gltf binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.zip binary

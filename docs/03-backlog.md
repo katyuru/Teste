@@ -1,0 +1,45 @@
+# Backlog
+
+> Lista priorizada. **P0** = essencial para a fase atual · **P1** = importante · **P2** = desejável.
+> Status: ⬜ a fazer · 🔄 fazendo · ✅ feito · ⏸️ bloqueado (aguardando resposta)
+
+## Sprint 0 — "Fundação" (01–06/dez) · Fase 0
+| # | Item | Quem | Status |
+|---|---|---|---|
+| S0-1 | Estrutura do repositório e documentos de planejamento | Claude | ✅ |
+| S0-2 | Projeto Godot 4.7.2 com cena de teste (andar, correr, pular, olhar) | Claude | ✅ |
+| S0-3 | Validação e publicação automáticas da versão web (GitHub Actions + Pages) | Claude | 🔄 |
+| S0-4 | Abrir o link no seu PC e dizer: abriu? Quantos FPS? Travou? | Dono | ⬜ |
+| S0-5 | Responder a Rodada 1 de perguntas (`05-perguntas.md`) | Dono | ⬜ |
+| S0-6 | Escolher direção de lore e nível de violência (P08, P09) | Dono | ⬜ |
+| S0-7 | Juntar 5–10 referências visuais (P14) | Dono | ⬜ |
+| S0-8 | Listar 5–10 testadores (amigos, Discord) | Dono | ⬜ |
+
+## Sprint 1 — "Primeiro voo" (07–13/dez) · Fase 1
+| # | Item | Prioridade |
+|---|---|---|
+| S1-1 | Como jogador, quero **disparar um gancho** e vê-lo prender numa árvore, para me pendurar | P0 |
+| S1-2 | Como jogador, quero **balançar como um pêndulo** preso ao cabo e soltar no momento certo | P0 |
+| S1-3 | Como jogador, quero **recolher o cabo** para acelerar em direção ao ponto | P0 |
+| S1-4 | Como jogador, quero um **impulso de gás** limitado, com medidor na tela | P0 |
+| S1-5 | Como dono, quero um **painel de ajustes** dentro do jogo (alcance, forças, gravidade...) para calibrar a sensação sem programar | P0 |
+| S1-6 | Mira que mostra se o gancho vai prender, e onde | P1 |
+| S1-7 | Rastro de velocidade ou efeito de vento para sentir o embalo | P2 |
+
+## Épicos (visão geral)
+| Épico | Descrição | Fase |
+|---|---|---|
+| E0 Fundação | Repositório, validação e publicação automáticas, processo, testes | 0 |
+| E1 Movimento | Arnês de ganchos, gás, embalo, câmera | 1 |
+| E2 Combate | Lâminas, ponto fraco, mutilação, desgaste | 1–2 |
+| E3 Gigantes | IA, tipos, variações visuais | 1–2 |
+| E4 Personagem | Criador de personagem com código compartilhável | 2 |
+| E5 Mundo | Cidade, floresta, planície | 2–4 |
+| E6 Rede | Co-op, servidor autoritativo, proteção contra trapaça | 3 |
+| E7 Contas e ranking | Login, temporadas, ranking, sorteio | 3–4 |
+| E8 Colossos | Gigantes jogáveis, poderes, regras de herança | 4–5 |
+| E9 Eventos | Ataques surpresa, missões esporádicas | 4 |
+| E10 PvP | Duelos, arenas, guerra de facções | 5 |
+| E11 Arte, áudio e interface | Estilo visual, sons, menus | 2+ |
+| E12 Lore e IP | Nomes, história, glossário, termos proibidos | 0–2 |
+| E13 Comunidade e negócio | Discord, devlogs, apoio, loja | 2+ |
