@@ -30,6 +30,7 @@ var gpu_name := ""
 var software_rendering := false
 
 var _sun: DirectionalLight3D
+var _environment: Environment
 var _auto_shrink := 1.0
 var _sample_time := 0.0
 var _sample_frames := 0
@@ -71,9 +72,10 @@ func _process(delta: float) -> void:
 	_save()
 
 
-## A cena principal entrega o sol para o controle de sombras.
-func register_sun(sun: DirectionalLight3D) -> void:
+## A cena principal entrega o sol (sombras) e o ambiente (céu e luz ambiente).
+func register_scene(sun: DirectionalLight3D, environment: Environment) -> void:
 	_sun = sun
+	_environment = environment
 	_apply()
 
 
@@ -110,6 +112,11 @@ func _apply() -> void:
 		_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 		_sun.directional_shadow_max_distance = maxf(SHADOW_DISTANCE[level], 1.0)
 	RenderingServer.directional_shadow_atlas_set_size(SHADOW_ATLAS_SIZE[level], true)
+	if _environment:
+		# Na Baixa, o céu vira uma cor lisa e a luz ambiente é fixa: menos trabalho por pixel.
+		var light_mode := level == Level.LOW
+		_environment.background_mode = Environment.BG_COLOR if light_mode else Environment.BG_SKY
+		_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR if light_mode else Environment.AMBIENT_SOURCE_SKY
 	changed.emit()
 
 

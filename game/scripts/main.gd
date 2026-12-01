@@ -60,6 +60,9 @@ func _build_environment() -> void:
 	environment.background_mode = Environment.BG_SKY
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	# Cores usadas na qualidade Baixa, quando o céu e a luz ambiente ficam fixos.
+	environment.background_color = Color(0.62, 0.7, 0.8)
+	environment.ambient_light_color = Color(0.6, 0.66, 0.72)
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	environment.fog_enabled = true
 	environment.fog_light_color = Color(0.7, 0.76, 0.82)
@@ -74,7 +77,7 @@ func _build_environment() -> void:
 	sun.light_energy = 1.1
 	add_child(sun)
 	# As sombras (liga/desliga, alcance e qualidade) dependem do nível gráfico.
-	Graphics.register_sun(sun)
+	Graphics.register_scene(sun, environment)
 
 
 func _build_ground() -> void:
