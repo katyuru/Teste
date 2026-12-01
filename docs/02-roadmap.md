@@ -48,12 +48,15 @@ Cada fase termina num **portão de decisão**: só avançamos se a pergunta da f
 - Ideia no painel: a comunidade vota a ordem dos Colossos.
 
 ## Fase 1 em detalhe
+O dono escolheu continuar no **plano Pro** e **começar a Sprint 1 já** (01/12). Com o começo antecipado, a fase ganhou uma sprint a mais de folga.
+
 | Sprint | Datas | Meta |
 |---|---|---|
-| 1 | 07–13/dez (pode começar já, se você aprovar) | **Primeiro voo:** gancho no Q e no E, balanço, gás, painel de ajustes e base de traduções |
-| 2 | 14–20/dez | **Dois ganchos e embalo:** atravessar a floresta sem tocar o chão |
-| 3 | 21–27/dez | **Primeiro corte:** gigante parado e andando, ponto fraco, dano por velocidade |
-| 4 | 28/dez–03/jan | **Primeira ameaça:** IA do gigante (perceber, perseguir, agarrar), morte e retorno |
-| 5 | 04–10/jan | Polimento e **playtest G1** com os testadores |
+| 1 | 01–06/dez | **Primeiro voo:** ganchos no Q e no E, balanço, gás, mira, painel de ajustes e base de traduções |
+| 2 | 07–13/dez | **Dois ganchos e embalo:** atravessar a floresta sem tocar o chão |
+| 3 | 14–20/dez | **Primeiro corte:** gigante parado e andando, ponto fraco na nuca, dano por velocidade |
+| 4 | 21–27/dez | **Primeira ameaça:** IA do gigante (perceber, perseguir, agarrar), morte e retorno |
+| 5 | 28/dez–03/jan | Percurso de treino, polimento e roteiro do playtest |
+| 6 | 04–10/jan | **Playtest G1** com os testadores |
 
 Fim de ano costuma render menos, e isso já está contado.

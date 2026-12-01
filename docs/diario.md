@@ -2,6 +2,27 @@
 
 > A entrada mais recente fica no topo.
 
+## 01/12/2026 — Sprint 1, dia 1
+
+**Decisões do dono**
+- Continua no plano Pro; começa a Sprint 1 já; quer escrever a página de lore (Rodada 4 de perguntas, no painel).
+- Rodada 3: ponto fraco na nuca, gigantes humanos de pele lisa, visual simples ("pode ser melhor que Minecraft"). A decisão 0006 ficou mais rígida no resto (rostos e corpos próprios, advogado na Fase 2).
+
+**Desempenho**
+- v0.0.2: 40 FPS na Baixa e 23 na Alta numa RTX 4060. Como o FPS muda com a qualidade, o limite é o desenho, e essa placa deveria passar de 60 FPS com folga. Suspeita: o navegador está usando a placa integrada. Tarefa S1-10 para o dono conferir.
+- v0.1.0: a qualidade Baixa ficou mais leve (céu de cor lisa e luz ambiente fixa).
+
+**Feito (v0.1.0)**
+- Ganchos no Q e no E (segurar mantém preso), balanço de pêndulo, recolher com Shift, gás com Espaço no ar, mira no centro, medidor de gás.
+- Painel de ajustes do voo na tela de pausa (Esc), com 11 números para calibrar e um botão para copiar os valores.
+
+**Para você testar**
+- Mire num tronco (a mira fica verde), segure Q ou E e balance. Solte no ponto alto do balanço e prenda o outro gancho em outro tronco.
+- Ajuste os números no painel até o voo ficar gostoso e mande os valores ("Copiar valores").
+
+**Próximo passo**
+- Base de traduções PT/EN (S1-8) e menu de idioma e sensibilidade (S1-9).
+
 ## 01/12/2026 — Sprint 0, dia 1 (noite)
 
 **Feito**

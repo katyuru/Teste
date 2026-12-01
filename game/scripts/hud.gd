@@ -14,11 +14,14 @@ const QUALITY_OPTIONS: Array = [
 ]
 const INFO_INTERVAL := 0.25
 const SLIDER_WIDTH := 220.0
+const GAS_COLOR := Color(0.35, 0.8, 0.9)
+const GAS_LOW_COLOR := Color(1.0, 0.55, 0.2)
 
 var _player: Player
 var _info: Label
 var _crosshair: Label
 var _gas_bar: ProgressBar
+var _gas_fill: StyleBoxFlat
 var _overlay: Control
 var _diagnostics: Label
 var _warning: Label
@@ -50,6 +53,14 @@ func _ready() -> void:
 	_gas_bar.max_value = 1.0
 	_gas_bar.step = 0.001
 	_gas_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bar_background := StyleBoxFlat.new()
+	bar_background.bg_color = Color(0.0, 0.0, 0.0, 0.45)
+	bar_background.set_corner_radius_all(4)
+	_gas_fill = StyleBoxFlat.new()
+	_gas_fill.bg_color = GAS_COLOR
+	_gas_fill.set_corner_radius_all(4)
+	_gas_bar.add_theme_stylebox_override("background", bar_background)
+	_gas_bar.add_theme_stylebox_override("fill", _gas_fill)
 	gas_box.add_child(_gas_bar)
 	add_child(gas_box)
 	gas_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -67,7 +78,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_overlay.visible = Input.mouse_mode != Input.MOUSE_MODE_CAPTURED
 	if _player:
-		_gas_bar.value = _player.gas_ratio()
+		var gas_ratio := _player.gas_ratio()
+		_gas_bar.value = gas_ratio
+		_gas_fill.bg_color = GAS_LOW_COLOR if gas_ratio < 0.25 else GAS_COLOR
 		_crosshair.modulate = Color(0.45, 1.0, 0.55) if _player.aim_valid else Color(1.0, 1.0, 1.0, 0.55)
 	# O texto do canto é atualizado 4 vezes por segundo: mais que isso só gasta processamento.
 	_info_timer -= delta

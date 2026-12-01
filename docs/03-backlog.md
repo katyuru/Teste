@@ -22,18 +22,21 @@
 | S0-12 | Ideias e otimizações por fase no painel | Claude | ✅ |
 | S0-13 | Decidir as ideias da Fase 0 e responder a Rodada 3 (P19–P21) | Dono | ⬜ |
 
-## Sprint 1 — "Primeiro voo" (07–13/dez) · Fase 1
-| # | Item | Prioridade |
-|---|---|---|
-| S1-1 | Como jogador, quero **disparar um gancho** (tecla Q ou E) e vê-lo prender numa árvore, para me pendurar | P0 |
-| S1-2 | Como jogador, quero **balançar como um pêndulo** preso ao cabo e soltar no momento certo | P0 |
-| S1-3 | Como jogador, quero **recolher o cabo** para acelerar em direção ao ponto | P0 |
-| S1-4 | Como jogador, quero um **impulso de gás** limitado, com medidor na tela | P0 |
-| S1-5 | Como dono, quero um **painel de ajustes** dentro do jogo (alcance, forças, gravidade...) para calibrar a sensação sem programar | P0 |
-| S1-6 | Mira que mostra se o gancho vai prender, e onde | P1 |
-| S1-7 | Rastro de velocidade ou efeito de vento para sentir o embalo | P2 |
-| S1-8 | Base de traduções PT/EN: todo texto num arquivo de tradução, com seletor de idioma (decisão 0007) | P0 |
-| S1-9 | Menu de opções: qualidade gráfica, idioma e sensibilidade do mouse | P1 |
+## Sprint 1 — "Primeiro voo" (01–06/dez) · Fase 1
+| # | Item | Prioridade | Status |
+|---|---|---|---|
+| S1-1 | Como jogador, quero **disparar um gancho** (tecla Q ou E) e vê-lo prender numa árvore, para me pendurar | P0 | ✅ v0.1.0 |
+| S1-2 | Como jogador, quero **balançar como um pêndulo** preso ao cabo e soltar no momento certo | P0 | ✅ v0.1.0 |
+| S1-3 | Como jogador, quero **recolher o cabo** (Shift) para acelerar em direção ao ponto | P0 | ✅ v0.1.0 |
+| S1-4 | Como jogador, quero um **impulso de gás** limitado, com medidor na tela | P0 | ✅ v0.1.0 |
+| S1-5 | Como dono, quero um **painel de ajustes** dentro do jogo para calibrar a sensação sem programar | P0 | ✅ v0.1.0 |
+| S1-6 | Mira que mostra se o gancho vai prender | P1 | ✅ v0.1.0 |
+| S1-7 | Rastro de velocidade ou efeito de vento para sentir o embalo | P2 | ⬜ |
+| S1-8 | Base de traduções PT/EN: todo texto num arquivo de tradução, com seletor de idioma (decisão 0007) | P0 | ⬜ |
+| S1-9 | Menu de opções: idioma e sensibilidade do mouse (a qualidade gráfica já está na pausa) | P1 | ⬜ |
+| S1-10 | Dono: conferir se o navegador usa a RTX 4060 (Windows → Elementos gráficos → Alto desempenho) | P0 | ⬜ |
+| S1-11 | Dono: responder a Rodada 4 de perguntas (a lore) | P1 | ⬜ |
+| S1-12 | Dono: testar o voo e calibrar no painel de ajustes | P0 | ⬜ |
 
 ## Épicos (visão geral)
 | Épico | Descrição | Fase |
