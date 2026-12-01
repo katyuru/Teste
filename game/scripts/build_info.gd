@@ -3,7 +3,7 @@ extends RefCounted
 ## Informações de versão mostradas no canto da tela.
 ## COMMIT e DATE são preenchidos automaticamente na publicação (.github/workflows/web.yml).
 
-const VERSION := "0.0.1"
+const VERSION := "0.0.2"
 const COMMIT := "dev"
 const DATE := "local"
 

@@ -52,6 +52,9 @@ func _build_environment() -> void:
 
 	var sky := Sky.new()
 	sky.sky_material = sky_material
+	# O céu não muda: calcula a iluminação dele uma vez só, em vez de a cada quadro.
+	sky.process_mode = Sky.PROCESS_MODE_QUALITY
+	sky.radiance_size = Sky.RADIANCE_SIZE_64
 
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
@@ -69,9 +72,9 @@ func _build_environment() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55.0, -35.0, 0.0)
 	sun.light_energy = 1.1
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 120.0
 	add_child(sun)
+	# As sombras (liga/desliga, alcance e qualidade) dependem do nível gráfico.
+	Graphics.register_sun(sun)
 
 
 func _build_ground() -> void:
@@ -79,11 +82,15 @@ func _build_ground() -> void:
 	_add_static_box(Vector3(1200.0, 1.0, 1200.0), Vector3(0.0, -0.5, 0.0), material)
 
 
+## Todos os troncos são desenhados de uma vez (MultiMesh): um cilindro de 1 m esticado
+## para cada árvore. As colisões ficam num único corpo estático.
 func _build_forest() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = WORLD_SEED
-	var material := _make_grid_material(Color(0.45, 0.36, 0.28), Color(0.36, 0.28, 0.21), 1.0)
 	var positions: Array[Vector2] = []
+	var transforms: Array[Transform3D] = []
+	var collisions := StaticBody3D.new()
+	collisions.name = "ForestCollision"
 	var attempts := 0
 	while positions.size() < TREE_COUNT and attempts < TREE_COUNT * 20:
 		attempts += 1
@@ -95,7 +102,34 @@ func _build_forest() -> void:
 		positions.append(spot)
 		var radius := rng.randf_range(1.6, 3.6)
 		var height := rng.randf_range(45.0, 90.0)
-		_add_trunk(Vector3(spot.x, 0.0, spot.y), radius, height, material)
+		var center := Vector3(spot.x, height * 0.5, spot.y)
+		transforms.append(Transform3D(Basis.from_scale(Vector3(radius, height, radius)), center))
+		var cylinder_shape := CylinderShape3D.new()
+		cylinder_shape.radius = radius
+		cylinder_shape.height = height
+		var collision := CollisionShape3D.new()
+		collision.shape = cylinder_shape
+		collision.position = center
+		collisions.add_child(collision)
+	add_child(collisions)
+
+	var unit_cylinder := CylinderMesh.new()
+	unit_cylinder.top_radius = 1.0
+	unit_cylinder.bottom_radius = 1.0
+	unit_cylinder.height = 1.0
+	unit_cylinder.radial_segments = 12
+	unit_cylinder.rings = 1
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = unit_cylinder
+	multimesh.instance_count = transforms.size()
+	for index in transforms.size():
+		multimesh.set_instance_transform(index, transforms[index])
+	var trunks := MultiMeshInstance3D.new()
+	trunks.name = "Trunks"
+	trunks.multimesh = multimesh
+	trunks.material_override = _make_grid_material(Color(0.45, 0.36, 0.28), Color(0.36, 0.28, 0.21), 1.0)
+	add_child(trunks)
 
 
 func _build_wall() -> void:
@@ -125,19 +159,6 @@ func _add_static_box(size: Vector3, center: Vector3, material: Material) -> void
 	var box_mesh := BoxMesh.new()
 	box_mesh.size = size
 	_add_static_body(box_shape, box_mesh, material, center)
-
-
-func _add_trunk(base: Vector3, radius: float, height: float, material: Material) -> void:
-	var cylinder_shape := CylinderShape3D.new()
-	cylinder_shape.radius = radius
-	cylinder_shape.height = height
-	var cylinder_mesh := CylinderMesh.new()
-	cylinder_mesh.top_radius = radius
-	cylinder_mesh.bottom_radius = radius
-	cylinder_mesh.height = height
-	cylinder_mesh.radial_segments = 12
-	cylinder_mesh.rings = 1
-	_add_static_body(cylinder_shape, cylinder_mesh, material, base + Vector3(0.0, height * 0.5, 0.0))
 
 
 func _add_static_body(shape: Shape3D, mesh: Mesh, material: Material, center: Vector3) -> void:
