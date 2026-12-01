@@ -2,6 +2,19 @@
 
 > A entrada mais recente fica no topo.
 
+## 01/12/2026 — Sprint 0, dia 1 (tarde)
+
+**Feito**
+- GitHub Pages ativado: o jogo está no ar em https://katyuru.github.io/Teste/ e passou no teste automático de navegador, sem erros.
+- Painel interativo do projeto no claude.ai, com as fases (entregas, portão de decisão e boas práticas), as tarefas das Sprints 0 e 1, as 18 perguntas de planejamento com opções e um formulário de feedback de teste.
+
+**Para você testar**
+- Abra o jogo no seu PC e conte como foi na aba Feedback de teste do painel.
+- Responda a Rodada 1 na aba Perguntas.
+
+**Próximo passo**
+- Ler as respostas no painel e começar a Sprint 1 ("Primeiro voo").
+
 ## 01/12/2026 — Sprint 0, dia 1
 
 **Feito**

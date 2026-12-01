@@ -1,6 +1,7 @@
 # Perguntas em aberto
 
-> Responda direto no chat, do jeito que preferir (ex.: "P01: Max; P02: 3 h à noite..."). Onde tenho uma recomendação, ela está indicada. Se concordar, basta dizer "ok nas recomendações".
+> **Responda pela aba Perguntas do painel do projeto** (claude.ai): é só escolher a opção e salvar. Também vale responder no chat (ex.: "P01: Max; P02: 3 h à noite..."). Onde tenho uma recomendação, ela está indicada.
+> As respostas salvas no painel valem mais que este arquivo, que é atualizado no fim de cada sprint.
 > Status: ⬜ aberta · ✅ respondida
 
 ## Rodada 1 — agora (destrava o planejamento)

@@ -12,6 +12,10 @@ Mundo, nomes, personagens e história são **100% originais** (ver [decisão 000
 
 Cada atualização na branch `main` gera e publica uma nova versão automaticamente (leva alguns minutos). O número da versão aparece no canto da tela: use-o ao mandar feedback.
 
+## ✅ Painel do projeto
+
+O andamento do dia a dia (fases, tarefas, perguntas e feedback de teste) fica num painel interativo no claude.ai, visível só para o dono do projeto. O código dele está em [`painel/`](painel/).
+
 ## 📚 Documentos
 
 | Documento | Para quê |

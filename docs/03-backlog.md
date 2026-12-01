@@ -2,18 +2,21 @@
 
 > Lista priorizada. **P0** = essencial para a fase atual · **P1** = importante · **P2** = desejável.
 > Status: ⬜ a fazer · 🔄 fazendo · ✅ feito · ⏸️ bloqueado (aguardando resposta)
+>
+> **O status ao vivo fica no painel do projeto** (claude.ai), onde o dono marca as tarefas. Este arquivo é uma foto atualizada no fim de cada sprint.
 
 ## Sprint 0 — "Fundação" (01–06/dez) · Fase 0
 | # | Item | Quem | Status |
 |---|---|---|---|
 | S0-1 | Estrutura do repositório e documentos de planejamento | Claude | ✅ |
 | S0-2 | Projeto Godot 4.7.2 com cena de teste (andar, correr, pular, olhar) | Claude | ✅ |
-| S0-3 | Validação e publicação automáticas da versão web (GitHub Actions + Pages) | Claude | 🔄 |
-| S0-4 | Abrir o link no seu PC e dizer: abriu? Quantos FPS? Travou? | Dono | ⬜ |
-| S0-5 | Responder a Rodada 1 de perguntas (`05-perguntas.md`) | Dono | ⬜ |
-| S0-6 | Escolher direção de lore e nível de violência (P08, P09) | Dono | ⬜ |
-| S0-7 | Juntar 5–10 referências visuais (P14) | Dono | ⬜ |
-| S0-8 | Listar 5–10 testadores (amigos, Discord) | Dono | ⬜ |
+| S0-3 | Validação e publicação automáticas da versão web (GitHub Actions + Pages) | Claude | ✅ |
+| S0-4 | Painel interativo do projeto: fases, tarefas, perguntas e feedback | Claude | ✅ |
+| S0-5 | Ativar o GitHub Pages | Dono | ✅ |
+| S0-6 | Abrir o link no seu PC e contar como foi (aba Feedback de teste do painel) | Dono | ⬜ |
+| S0-7 | Responder a Rodada 1 de perguntas (aba Perguntas do painel) | Dono | ⬜ |
+| S0-8 | Juntar 5–10 referências visuais (P14) | Dono | ⬜ |
+| S0-9 | Listar 5–10 pessoas para testar o jogo | Dono | ⬜ |
 
 ## Sprint 1 — "Primeiro voo" (07–13/dez) · Fase 1
 | # | Item | Prioridade |

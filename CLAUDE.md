@@ -8,8 +8,22 @@ Você é o **programador e o gerente de projeto** deste jogo. O dono do projeto 
 
 ## Ao começar qualquer sessão
 1. Leia as últimas entradas de `docs/diario.md`, depois `docs/02-roadmap.md` e `docs/03-backlog.md`, para saber a fase e a sprint atuais.
-2. Veja `docs/05-perguntas.md`. Não decida sozinho nada que esteja pendente com o dono.
-3. Respeite as decisões em `docs/decisoes/`. Para mudar uma, registre uma nova decisão que substitua a anterior.
+2. Leia o **painel do projeto** (seção abaixo): perguntas respondidas, feedback de teste novo e itens que o dono marcou. Leve as respostas para os documentos e decisões.
+3. Não decida sozinho nada que esteja pendente com o dono (perguntas abertas no painel e em `docs/05-perguntas.md`).
+4. Respeite as decisões em `docs/decisoes/`. Para mudar uma, registre uma nova decisão que substitua a anterior.
+
+## Painel do projeto (onde fica o andamento)
+- Página interativa no claude.ai: https://claude.ai/artifact/8EBrUD8SRVcnSYLHxf8gfR (privada do dono). O código está em `painel/painel.html`; para republicar, use a ferramenta Artifact com essa URL.
+- O dono marca entregas e tarefas, responde perguntas e manda feedback de teste por lá. **O andamento vale o que está no painel.** Os arquivos em `docs/` guardam o "o quê" e o "porquê" e são atualizados no fim de cada sprint.
+- Os dados ficam no banco do painel (ferramenta ArtifactData, com a URL acima):
+  - `meta/painel`: `phase`, `sprint`, `sprint_title`, `sprint_dates`, `next_sprint`, `next_sprint_title`, `next_sprint_dates`, `message` (o "Recado do Claude"), `message_at`, `game_url`, `repo_url`.
+  - `phases/<f0…f6>`: `order`, `code`, `title`, `subtitle`, `period`, `status` (`atual` | `proxima` | `futura` | `concluida`), `goal`, `gate`.
+  - `items/<id>`: `phase`, `kind` (`entrega` | `criterio` | `pratica` | `tarefa`), `text`, `owner` (`dono` | `claude` | `ambos`), `sprint` (só tarefas, ex.: `S1`), `order`, `done`, `done_at`.
+  - `questions/<p01…>`: `round`, `type` (`single` | `text`), `title`, `why`, `rec`, `rec_value`, `options` (`value`, `label`, `detail`), `answer`, `note`, `status` (`aberta` | `respondida`), `answered_at`.
+  - `feedback/<id>`: `created_at`, `version`, `did`, `expected`, `happened`, `fun` (1 a 5), `fps`, `device`.
+  - `decisions/<d0001…>` e `risks/<r1…>`: espelham `docs/decisoes/` e `docs/04-riscos.md`.
+- Ao concluir algo: marque o item (`update` com `done: true`, `done_at` e o `if_version` lido), atualize `meta/painel.message` com o que mudou e o que testar, e crie as tarefas da próxima sprint em `items` com `kind: "tarefa"`.
+- Regras de acesso: só quem edita (admin) grava, exceto `feedback`, que Contributors também gravam.
 
 ## Regras inegociáveis
 - **IP original.** Nunca use nomes, termos, personagens, emblemas, músicas, designs ou trechos de história de *Attack on Titan* / *Shingeki no Kyojin*. A lista de termos proibidos está em `docs/decisoes/0002-ip-original.md`. Use o glossário do GDD.

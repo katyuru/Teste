@@ -17,6 +17,8 @@ Cada fase termina num **portão de decisão**: só avançamos se a pergunta da f
 ## Fase 0 em detalhe — Sprint 0 (01–06/dez)
 - [x] Repositório organizado e documentos de planejamento
 - [x] Esqueleto técnico: projeto Godot + validação e publicação automáticas
+- [x] Link do jogo no ar (GitHub Pages)
+- [x] Painel interativo do projeto (fases, tarefas, perguntas e feedback)
 - [ ] Você abre o link e confirma que roda bem no seu PC
 - [ ] Rodada 1 de perguntas respondida
 - [ ] Direção de lore e tom escolhidos (P08, P09)

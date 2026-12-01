@@ -18,8 +18,11 @@ Eu leio o `CLAUDE.md`, o diário, o roadmap e o backlog, e sigo de onde paramos.
 2. Confira a versão no canto da tela (ex.: `v0.0.1 · a1b2c3d · 2026-12-01`).
 3. Jogue o que a última entrada do [diário](diario.md) pede para testar.
 
+## Painel do projeto
+O dia a dia acontece no painel interativo (claude.ai): você marca tarefas, responde perguntas e manda feedback de teste por lá, e eu leio tudo no começo de cada sessão. O "Recado do Claude", no topo, diz o que mudou e o que testar.
+
 ## Como mandar feedback
-Copie, preencha e cole no chat:
+O melhor caminho é a aba **Feedback de teste** do painel. Se preferir o chat, copie, preencha e cole:
 ```
 Versão:
 O que eu fiz:
